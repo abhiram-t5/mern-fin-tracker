@@ -26,7 +26,7 @@ function AuthLayout({ children }) {
 
         <img
           src={CARD_1}
-          className="w-80 h-80 lg:w-[90%] absolute bottom-10 shadow-lg shadow-blue-400/15"
+          className="w-64 lg:w-[90%] absolute bottom-10 shadow-lg shadow-blue-400/15 rounded-[50px]"
         />
       </div>
     </div>
