@@ -1,11 +1,99 @@
-import React from 'react'
+import React, { useState } from "react";
+import AuthLayout from "../../components/Layouts/AuthLayout";
+import { useNavigate, Link } from "react-router-dom";
+import Input from "../../components/Inputs/Input.jsx";
+import { validateEmail } from '../../utils/helper.js';
 
 function Login() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState(null);
+  const [debugInfo, setDebugInfo] = useState(null);
+  const [loading, setLoading] = useState(false);
+
+  const navigate = useNavigate();
+
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setDebugInfo(null);
+
+    if (!validateEmail(email)) {
+      setError("Please enter a valid email address");
+      setLoading(false);
+      return;
+    }
+
+    if (!password) {
+      setError("Please enter the password");
+      setLoading(false);
+      return;
+    }
+
+    setError("");    
+    
+  };
+
   return (
-    <div>
-      <h1>Login</h1>
-    </div>
-  )
+    <AuthLayout>
+      <div className="lg:w-[70%] h-3/4 md:h-full flex flex-col justify-center">
+        <h3 className="text-xl font-semibold text-black">Welcome Back</h3>
+        <p className="text-xs text-slate-700 mt-[5px] mb-6">
+          Please enter your details to login
+        </p>
+
+        <form onSubmit={handleLogin}>
+          <Input
+            type="text"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            label="Email Address"
+            placeholder="tyler@example.com"
+          />
+
+          <Input
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            label="Password"
+            placeholder="Min. 8 characters"
+          />
+
+          <div className="flex justify-end mb-3">
+            <Link
+              to="/forgot-password"
+              className="text-xs text-primary hover:underline"
+            >
+              Forgot Password?
+            </Link>
+          </div>
+
+          {error && <p className="text-red-500 text-xs pb-2.5">{error}</p>}
+          {debugInfo && (
+            <div className="bg-blue-50 p-2 mb-2 rounded border border-blue-200">
+              <p className="text-xs text-blue-800">
+                <strong>Debug Info:</strong>
+              </p>
+              <p className="text-xs text-blue-600 whitespace-pre-wrap">
+                {debugInfo}
+              </p>
+            </div>
+          )}
+
+          <button type="submit" className="btn-primary" disabled={loading}>
+            {loading ? "Logging in..." : "Login"}
+          </button>
+
+          <p className="text-[13px] text-slate-800 mt-3">
+            Don't have an account?{" "}
+            <Link className="font-medium text-primary underline" to="/signup">
+              SignUp
+            </Link>
+          </p>
+        </form>
+      </div>
+    </AuthLayout>
+  );
 }
 
-export default Login
+export default Login;
