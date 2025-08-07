@@ -9,7 +9,7 @@ const {
   getAllIncome,
   deleteIncome,
   downloadIncomeExcel,
-} = require("../controllers/incomeControllers.js");
+} = require("../controllers/incomeController.js");
 
 router.post("/add", protect, addIncome);
 
