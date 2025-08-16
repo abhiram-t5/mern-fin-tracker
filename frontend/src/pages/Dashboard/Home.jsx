@@ -64,7 +64,7 @@ const Home = () => {
           <InfoCard
             icon={<LuWalletMinimal />}
             label="Total Expense"
-            value={addThousandSepartor(dashboardData?.totalExpence || 0)}
+            value={addThousandSepartor(dashboardData?.totalExpense || 0)}
             color="bg-red-500"
           />
         </div>
@@ -77,16 +77,20 @@ const Home = () => {
           <FinancialOverview
             totalBalance={dashboardData?.totalBalance || 0}
             totalIncome={dashboardData?.totalIncome || 0}
-            totalExpense={dashboardData?.totalExpence || 0}
+            totalExpense={dashboardData?.totalExpense || 0}
+          />
+          <RecentIncome
+            transaction={dashboardData?.last60daysIncome?.transaction || []}
+            onSeeMore={() => navigate("/income")}
           />
           <ExpenseTransction
             transaction={
-              dashboardData?.last30daysExpence?.transaction || []
+              dashboardData?.last30daysExpense?.transaction || []
             }
             onSeeMore={() => navigate("/expense")}
           />
           <Last30daysTransaction
-            data={dashboardData?.last30daysExpence?.transaction || []}
+            data={dashboardData?.last30daysExpense?.transaction || []}
           />
           <RecentIncomeWithChart
             data={
@@ -95,10 +99,7 @@ const Home = () => {
             totalIncome={dashboardData?.totalIncome || 0}
           />
 
-          <RecentIncome
-            transaction={dashboardData?.last60daysIncome?.transaction || []}
-            onSeeMore={() => navigate("/income")}
-          />
+          
         </div>
       </div>
     </DashboardLayout>

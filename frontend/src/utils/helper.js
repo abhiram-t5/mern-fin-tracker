@@ -23,7 +23,7 @@ export const addThousandSepartor = (num) => {
 
 export const prepareExpenseBarChartData = (data = []) => {
   const chartData = data.map((item) => ({
-    category: item?.catrgory,
+    category: item?.category,
     amount: item?.amount,
   }));
   return chartData;

@@ -1,14 +1,15 @@
 import React, { useEffect, useState } from "react";
 import { LuPlus } from "react-icons/lu";
 import { prepareIncomeBarChartData } from "../../utils/helper";
-import CustomBarChart from "../Charts/CustomBarChart";
+import CustomBarChart from "../Charts/CustomBarChartIncome";
 
 const IncomeOverview = ({ transaction, onAddIncome }) => {
   const [chartData, setChartData] = useState([]);
 
   useEffect(() => {
+    console.log(transaction);
     const result = prepareIncomeBarChartData(transaction);
-
+    console.log(result);
     setChartData(result);
 
     return () => {};

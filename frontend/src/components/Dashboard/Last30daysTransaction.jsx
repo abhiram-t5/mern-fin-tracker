@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from 'react'
 import { prepareExpenseBarChartData } from '../../utils/helper';
-import CustomBarChart from '../Charts/CustomBarChart';
+import CustomBarChart from '../Charts/CustomBarChartExpense';
 
 const Last30daysTransaction = ({data}) => {
-  const [chartData,setCartData]=useState([]);
+  const [chartData,setChartData]=useState([]);
   useEffect(()=>{
     const result =prepareExpenseBarChartData(data);
-    setCartData(result);
+    setChartData(result);
 
     return ()=>{}
   }

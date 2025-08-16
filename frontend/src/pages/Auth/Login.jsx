@@ -54,6 +54,7 @@ function Login() {
       } else {
         setError("Something went wrong. Please try again.");
       }
+      navigate("/login");
     }
   };
 

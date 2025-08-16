@@ -12,6 +12,7 @@ import {
 } from "recharts";
 const CustomBarChart = ({ data }) => {
   // function to alternate colors of the bars
+  console.log(data);
   const getBarColor = (index) => {
     return index % 2 === 0 ? "#875cf5" : "#cfbefb";
   };
@@ -36,7 +37,7 @@ const CustomBarChart = ({ data }) => {
   };
   return (
     <div className="bg-white mt-6">
-      <ResponsiveContainer width="100%" height={300}>
+      <ResponsiveContainer width="100%" height={400}>
         <BarChart data={data}>
           <CartesianGrid stroke="none" />
           <XAxis
@@ -48,7 +49,7 @@ const CustomBarChart = ({ data }) => {
           <Tooltip content={CustomTooltip} />
           <Bar
             dataKey="amount"
-            fill="#FF8042"
+            fill="#ff8042"
             radius={[10, 10, 0, 0]}
             activeDot={{ r: 8, fill: "yellow" }}
             activeStyle={{ fill: "green" }}
