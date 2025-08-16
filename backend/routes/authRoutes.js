@@ -6,6 +6,9 @@ const {
   registerUser,
   loginUser,
   getUserInfo,
+  forgotPassword,
+  resetPassword,
+  verifyResetToken,
 } = require("../controllers/authController.js");
 
 const upload = require("../middleware/uploadMiddleware");
@@ -18,13 +21,20 @@ router.post("/login", loginUser);
 
 router.get("/getUser", protect, getUserInfo);
 
-router.post("/upload-image",upload.single("image"),(req,res)=>{
-  if(!req.file){
-      return res.status(400).json({message:"No file uploaded"})
-  }
-  const imageUrl=`${req.protocol}://${req.get("host")}/uploads/${req.file.filename}`;
+// Password reset routes
+router.post("/forgot-password", forgotPassword);
+router.post("/reset-password", resetPassword);
+router.get("/verify-reset-token/:token", verifyResetToken);
 
-  res.status(200).json({imageUrl})
+router.post("/upload-image", upload.single("image"), (req, res) => {
+  if (!req.file) {
+    return res.status(400).json({ message: "No file uploaded" });
+  }
+  const imageUrl = `${req.protocol}://${req.get("host")}/uploads/${
+    req.file.filename
+  }`;
+
+  res.status(200).json({ imageUrl });
 });
 
 module.exports = router;
