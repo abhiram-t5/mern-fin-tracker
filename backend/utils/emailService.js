@@ -15,17 +15,23 @@ const transporter = nodemailer.createTransport({
  * @param {string} userName - User's full name
  */
 const sendPasswordResetEmail = async (to, resetToken, userName) => {
-  const resetUrl = `${process.env.CLIENT_URL}/reset-password/${resetToken}`;
+  // Add fallback for CLIENT_URL to ensure URL is always complete
+  const clientUrl = process.env.CLIENT_URL || "http://localhost:3000";
+  console.log("CLIENT_URL from env:", process.env.CLIENT_URL);
+  console.log("Using clientUrl:", clientUrl);
+  
+  const resetUrl = `${clientUrl}/reset-password/${resetToken}`;
+  console.log("Generated reset URL:", resetUrl);
 
   const mailOptions = {
-    from: `"Expense Tracker" <${process.env.EMAIL_USER}>`,
+    from: `"Fin-Tracker" <${process.env.EMAIL_USER}>`,
     to,
     subject: "Password Reset Request",
     html: `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e0e0e0; border-radius: 5px;">
         <h2 style="color: #333; text-align: center;">Password Reset Request</h2>
         <p>Hi ${userName},</p>
-        <p>We received a request to reset your password for your Expense Tracker account. If you didn't make this request, you can safely ignore this email.</p>
+        <p>We received a request to reset your password for your Fin-Tracker account. If you didn't make this request, you can safely ignore this email.</p>
         <p>To reset your password, click the button below:</p>
         <div style="text-align: center; margin: 25px 0;">
           <a href="${resetUrl}" style="background-color: #4a7aff; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: bold;">Reset Password</a>

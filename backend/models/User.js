@@ -7,7 +7,8 @@ const UserSchema=new mongoose.Schema({
     email:{type:String,require:true,unique:true},
     password:{type:String,require:true},
     profileImageUrl:{type:String,default:null},
-
+    resetPasswordToken: { type: String, default: null },
+    resetPasswordExpires: { type: Date, default: null },
 },{timestamps:true});
 
 

@@ -131,6 +131,8 @@ exports.forgotPassword = async (req, res) => {
 
     // Send the email with the token
     try {
+      console.log("Sending reset email to:", user.email);
+      console.log("Reset token generated:", resetToken);
       await sendPasswordResetEmail(user.email, resetToken, user.fullName);
       res.status(200).json({
         message: "Password reset link sent to your email.",
