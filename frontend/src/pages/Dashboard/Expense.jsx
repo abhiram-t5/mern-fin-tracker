@@ -50,7 +50,7 @@ const Expense = () => {
       return;
     }
     if (!amount || isNaN(amount) || Number(amount) <= 0) {
-      toast.error("Amount should be a valid number grather than 0");
+      toast.error("Amount should be a valid number greater than 0");
       return;
     }
     if (!date) {
@@ -89,7 +89,7 @@ const Expense = () => {
   // download income
   const handleDownloadExpenseDetails = async () => {
     try {
-      const respone = axiosInstance.get(API_PATHS.EXPENSE.DOWNLOAD_EXPENSE, {
+      const respone = await axiosInstance.get(API_PATH.EXPENSE.DOWNLOAD_EXPENSE, {
         responseType: "blob",
       });
       //createUrl for the blob

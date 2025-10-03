@@ -19,24 +19,26 @@ const TransactionInfoCard = ({
     type === "income" ? "bg-green-50 text-green-500" : "bg-red-50 text-red-500";
 
   return (
-    <div className="group relative flex itemscenter gap-4 mt-4 p-3 rounded-lg hover:bg-gray-100/60">
-      <div className="w-12 h-12 flex items-center justify-center text-xl text-gray-800 bg-gray-100 rounded-full ">
+    <div className="group relative flex itemscenter gap-4 mt-4 p-3 rounded-lg hover:bg-surface-weak">
+      <div className="w-12 h-12 flex items-center justify-center text-xl text-primary bg-surface-weak rounded-full border border-base ">
         {icon ? (
           <img src={icon} alt="icon" className="w-6 h-6 " />
+        ) : type === 'income' ? (
+          <LuTrendingUp />
         ) : (
-          <LuUtensils />
+          <LuTrendingDown />
         )}
       </div>
 
       <div className="flex-1 flex items-center justify-between">
         <div>
-          <p className="text-sm text-gray-700 font-medium">{title}</p>
-          <p className="text-xs text-gray-400 mt-1">{date}</p>
+          <p className="text-sm text-primary font-medium">{title}</p>
+          <p className="text-xs text-muted mt-1">{date}</p>
         </div>
         <div className="flex items-center gap-2">
           {!hideDeletebtn && (
             <button
-              className="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+              className="text-muted hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
               onClick={onDelete}
             >
               <LuTrash2 size={18} />

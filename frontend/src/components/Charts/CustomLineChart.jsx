@@ -12,13 +12,13 @@ const CustomLineChart = ({ data }) => {
   const CustomTooltip = ({ active, payload }) => {
     if (active && payload && payload.length) {
       return (
-        <div className="bg-white shadow-md rounded-lg p-2  border  border-gray-300">
-          <p className="text-xs font-semibold text-purple-800">
+        <div className="bg-surface shadow-md rounded-lg p-2 border border-base">
+          <p className="text-xs font-semibold text-primary">
             {payload[0].payload.category}
           </p>
-          <p className="text-sm text-gray-600">
+          <p className="text-sm text-muted">
             Amount:{" "}
-            <span className="text-sm font-medium text-gray-900">
+            <span className="text-sm font-medium text-primary">
               ${payload[0].payload.amount}
             </span>
           </p>
@@ -30,7 +30,7 @@ const CustomLineChart = ({ data }) => {
   };
 
   return (
-    <div className="bg-white">
+    <div className="bg-surface">
       <ResponsiveContainer width="100%" height={300}>
         <AreaChart data={data}>
           <defs>
@@ -42,16 +42,16 @@ const CustomLineChart = ({ data }) => {
           <CartesianGrid stroke="none" />
           <XAxis
             dataKey="month"
-            tick={{ fontSize: 12, fill: "#555" }}
+            tick={{ fontSize: 12, fill: "var(--muted)" }}
             stroke="none"
           />
-          <YAxis tick={{ fontSize: 12, fill: "#555" }} stroke="none" />
+          <YAxis tick={{ fontSize: 12, fill: "var(--muted)" }} stroke="none" />
           <Tooltip content={<CustomTooltip />} />
           <Area
             type="monotone"
             dataKey="amount"
             stroke="#875cf5"
-            full="url(#incomeGradient)"
+            fill="url(#incomeGradient)"
             strokeWidth={3}
             dot={{ r: 3, fill: "#ab8df8" }}
           />

@@ -8,19 +8,64 @@
   --color-primary: #875cf5;
 }
 
+/* Theme variables */
+:root[data-theme="light"] {
+  --bg: #fcfbfc;
+  --surface: #ffffff;
+  --text: #0b0b0f;
+  --muted: #6b7280; /* gray-500 */
+  --border: #e5e7eb; /* gray-200 */
+  --surface-weak: #f9fafb; /* gray-50 */
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0b0b0f;
+  --surface: #14151a;
+  --text: #e5e7eb;
+  --muted: #9ca3af; /* gray-400 */
+  --border: #1f2937; /* gray-800 */
+  --surface-weak: #0f1116;
+  color-scheme: dark;
+}
+
 @layer base {
   html{
     font-family: var(--font-poppins);
   }
 
   body{
-    background-color: #fcfbfc;
+    background-color: var(--bg);
     overflow-x: hidden;
   }
 }
 
+/* Theme-aware utility helpers */
+.bg-surface {
+  background-color: var(--surface);
+}
+
+.bg-surface-weak {
+  background-color: var(--surface-weak);
+}
+
+.text-primary {
+  color: var(--text);
+}
+
+.text-muted {
+  color: var(--muted);
+}
+
+.border-base {
+  border-color: var(--border);
+}
+
 .input-box{
-  @apply w-full flex justify-between gap-3 text-sm text-black bg-slate-100 rounded px-4 py-3 mb-4 mt-3 border border-slate-200 outline-none;
+  @apply w-full flex justify-between gap-3 text-sm rounded px-4 py-3 mb-4 mt-3 border outline-none;
+  background-color: var(--surface-weak);
+  color: var(--text);
+  border-color: var(--border);
 }
 
 .btn-primary{
@@ -29,11 +74,16 @@
 }
 
 .card{
-  @apply bg-white p-6 rounded-2xl shadow-md shadow-gray-100 border border-gray-200/50;
+  @apply p-6 rounded-2xl shadow-md border;
+  background-color: var(--surface);
+  border-color: var(--border);
 }
 
 .card-btn{
-  @apply flex items-center gap-3 text-[12px] font-medium text-gray-700 hover:text-purple-500 bg-gray-50 hover:bg-purple-50 px-4 py-1.5 rounded-lg border border-gray-200/50 cursor-pointer
+  @apply flex items-center gap-3 text-[12px] font-medium hover:text-purple-500 px-4 py-1.5 rounded-lg border cursor-pointer;
+  color: var(--text);
+  background-color: var(--surface-weak);
+  border-color: var(--border);
 }
 
 .add-btn{

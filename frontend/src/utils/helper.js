@@ -21,9 +21,22 @@ export const addThousandSepartor = (num) => {
     : formattedInteger;
 };
 
+// Normalize labels like categories/sources: trim, collapse spaces, Title Case
+export const normalizeLabel = (label) => {
+  if (!label) return "";
+  const collapsed = String(label)
+    .trim()
+    .replace(/\s+/g, " ");
+  return collapsed
+    .toLowerCase()
+    .split(" ")
+    .map((w) => (w ? w[0].toUpperCase() + w.slice(1) : ""))
+    .join(" ");
+};
+
 export const prepareExpenseBarChartData = (data = []) => {
   const chartData = data.map((item) => ({
-    category: item?.category,
+    category: normalizeLabel(item?.category),
     amount: item?.amount,
   }));
   return chartData;
@@ -37,7 +50,7 @@ export const prepareIncomeBarChartData = (data = []) => {
   const chartData = sortedData.map((item) => ({
     month: moment(item?.date).format("Do MMM"),
     amount: item?.amount,
-    source: item?.source,
+    source: normalizeLabel(item?.source),
   }));
 
   return chartData;
@@ -50,7 +63,7 @@ export const prepareExpenseLineChartData = (data = []) => {
   const chartData = sortedData.map((item) => ({
     month: moment(item?.date).format("Do MMM"),
     amount: item?.amount,
-    category: item?.category,
+    category: normalizeLabel(item?.category),
   }));
 
   return chartData;

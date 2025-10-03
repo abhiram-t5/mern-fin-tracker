@@ -54,6 +54,7 @@ function Login() {
       } else {
         setError("Something went wrong. Please try again.");
       }
+      setLoading(false);
       navigate("/login");
     }
   };
@@ -61,8 +62,8 @@ function Login() {
   return (
     <AuthLayout>
       <div className="lg:w-[70%] h-3/4 md:h-full flex flex-col justify-center">
-        <h3 className="text-xl font-semibold text-black">Welcome Back</h3>
-        <p className="text-xs text-slate-700 mt-[5px] mb-6">
+        <h3 className="text-xl font-semibold text-primary">Welcome Back</h3>
+        <p className="text-xs text-muted mt-[5px] mb-6">
           Please enter your details to login
         </p>
 
@@ -94,11 +95,11 @@ function Login() {
 
           {error && <p className="text-red-500 text-xs pb-2.5">{error}</p>}
           {debugInfo && (
-            <div className="bg-blue-50 p-2 mb-2 rounded border border-blue-200">
-              <p className="text-xs text-blue-800">
+            <div className="bg-surface-weak p-2 mb-2 rounded border border-base">
+              <p className="text-xs text-primary">
                 <strong>Debug Info:</strong>
               </p>
-              <p className="text-xs text-blue-600 whitespace-pre-wrap">
+              <p className="text-xs text-muted whitespace-pre-wrap">
                 {debugInfo}
               </p>
             </div>
@@ -108,7 +109,7 @@ function Login() {
             {loading ? "Logging in..." : "Login"}
           </button>
 
-          <p className="text-[13px] text-slate-800 mt-3">
+          <p className="text-[13px] text-primary mt-3">
             Don't have an account?{" "}
             <Link className="font-medium text-primary underline" to="/signup">
               SignUp

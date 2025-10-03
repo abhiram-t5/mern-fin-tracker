@@ -46,7 +46,7 @@ const Income = () => {
 
     // validation checks
     if (!source.trim()) {
-      toast.error("Source not required");
+      toast.error("Source is required");
       return;
     }
     if (!amount || isNaN(amount) || Number(amount) <= 0) {

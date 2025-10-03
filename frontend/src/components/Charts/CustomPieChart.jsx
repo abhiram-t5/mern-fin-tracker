@@ -42,7 +42,7 @@ const CustomPieChart = ({
               y="50%"
               dy={-25}
               textAnchor="middle"
-              fill="#666"
+              fill="var(--muted)"
               fontSize="14px"
             >
               {label}
@@ -52,7 +52,7 @@ const CustomPieChart = ({
               y="50%"
               dy={8}
               textAnchor="middle"
-              fill="#333"
+              fill="var(--text)"
               fontSize="24px"
               fontWeight="semi-bold"
             >

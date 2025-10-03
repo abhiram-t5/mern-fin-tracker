@@ -43,35 +43,35 @@ export default function ForgotPassword() {
 
   return (
     <AuthLayout>
-      <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
+      <div className="min-h-screen flex items-center justify-center bg-surface-weak px-4">
         <div className="w-full max-w-md">
-          <div className="bg-white rounded-lg shadow-md p-8">
-            <h2 className="text-2xl font-semibold text-center text-gray-800 mb-6">
+          <div className="bg-surface rounded-lg shadow-md p-8 border border-base">
+            <h2 className="text-2xl font-semibold text-center text-primary mb-6">
               Forgot Password
             </h2>
 
             {emailSent ? (
               <div className="text-center">
                 <div className="flex justify-center mb-4">
-                  <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center">
+                  <div className="w-16 h-16 rounded-full flex items-center justify-center border border-base bg-surface-weak">
                     <LuMail className="text-green-500 text-2xl" />
                   </div>
                 </div>
-                <h3 className="text-lg font-medium mb-2">Check your email</h3>
-                <p className="text-gray-600 mb-6">
+                <h3 className="text-lg font-medium mb-2 text-primary">Check your email</h3>
+                <p className="text-muted mb-6">
                   We've sent a password reset link to your email address. Please
                   check your inbox (and spam folder) to reset your password.
                 </p>
                 <div className="flex flex-col gap-3">
                   <Link
                     to="/login"
-                    className="w-full text-center py-2.5 px-4 bg-gray-100 hover:bg-gray-200 rounded-lg text-gray-700 font-medium transition-colors"
+                    className="w-full text-center py-2.5 px-4 bg-surface-weak hover:bg-surface rounded-lg text-primary font-medium transition-colors border border-base"
                   >
                     Return to Login
                   </Link>
                   <button
                     onClick={() => setEmailSent(false)}
-                    className="w-full py-2.5 px-4 bg-white border border-gray-300 hover:bg-gray-50 rounded-lg text-gray-700 font-medium transition-colors"
+                    className="w-full py-2.5 px-4 bg-surface border border-base hover:bg-surface-weak rounded-lg text-primary font-medium transition-colors"
                   >
                     Try another email
                   </button>
@@ -79,7 +79,7 @@ export default function ForgotPassword() {
               </div>
             ) : (
               <>
-                <p className="text-gray-600 text-center mb-6">
+                <p className="text-muted text-center mb-6">
                   Enter your email address and we'll send you a link to reset
                   your password.
                 </p>
@@ -88,20 +88,20 @@ export default function ForgotPassword() {
                   <div>
                     <label
                       htmlFor="email"
-                      className="block text-sm font-medium text-gray-700 mb-1"
+                      className="block text-sm font-medium text-muted mb-1"
                     >
                       Email Address
                     </label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                        <LuMail className="text-gray-400" />
+                        <LuMail className="text-muted" />
                       </div>
                       <input
                         id="email"
                         type="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        className="w-full py-2.5 pl-10 pr-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/40 focus:border-primary transition-colors"
+                        className="w-full py-2.5 pl-10 pr-3 rounded-lg focus:ring-2 focus:ring-primary/40 focus:border-primary transition-colors bg-surface-weak text-primary border border-base placeholder:text-muted"
                         placeholder="Your email address"
                         required
                       />

@@ -6,7 +6,7 @@ import SideMenu from './SideMenu'
 const DashboardLayout = ({children,activeMenu}) => {
     const {user} = useContext(UserContext)
   return (
-    <div className=''>
+    <div className='text-primary'>
         <Navbar activeMenu={activeMenu}/>
         {user && (<div className='flex'>
             <div className='max-[1080px]:hidden'>
