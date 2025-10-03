@@ -14,7 +14,7 @@ const Navbar = ({activeMenu}) => {
           <HiOutlineX className='text-2xl' />
         ):(<HiOutlineMenu className='text-2xl ' />)}
       </button>
-      <h2 className='text-lg font-medium text-primary'>FinTracker</h2>
+      <h2 className='text-2xl font-semibold text-primary'>FinTracker</h2>
       <div className='ml-auto flex items-center gap-3'>
         <button
           aria-label='Toggle theme'

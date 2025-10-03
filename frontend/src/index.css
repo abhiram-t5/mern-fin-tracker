@@ -2,6 +2,7 @@
 @import "tailwindcss";
 
 
+/* stylelint-disable-next-line at-rule-no-unknown */
 @theme {
   --font-poppins: "Poppins", "sans-serif";
   --breakpoint-3xl: 1920px;

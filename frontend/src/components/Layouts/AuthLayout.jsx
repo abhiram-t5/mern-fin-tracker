@@ -11,7 +11,7 @@ function AuthLayout({ children }) {
     <div className="flex">
       <div className="w-screen h-screen md:w-[60vw] px-12 pt-8 pb-12">
         <div className="flex items-center gap-3">
-          <h2 className="text-lg font-medium text-primary">FinTracker</h2>
+          <h2 className="text-2xl font-semibold text-primary">FinTracker</h2>
           <button
             aria-label="Toggle theme"
             className="ml-auto text-primary border border-base rounded-md px-3 py-1.5 hover:bg-surface-weak"
