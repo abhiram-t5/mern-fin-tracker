@@ -14,9 +14,10 @@ const dashboardRoutes = require("./routes/dashboardRoutes.js");
 //middleware to handle cors
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || "*",
+    origin: process.env.CLIENT_URL,
     methods: ["GET", "POST", "PUT", "DELETE"],
     allowedHeaders: ["Content-Type", "authorization"],
+    credentials: true
   })
 );
 
@@ -33,6 +34,19 @@ app.use("/api/v1/dashboard", dashboardRoutes);
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 const PORT = process.env.PORT || 5000;
+
+__dirname = path.resolve();
+
+if (process.env.NODE_ENV === "production") {
+  // Serve the static files from the React app
+  app.use(express.static(path.join(__dirname, "../frontend/build")));
+
+  // Handles any requests that don't match the API routes
+  app.get("*", (req, res) => {
+    res.sendFile(path.join(__dirname, "../frontend/build", "index.html"));
+  });
+}
+
 app.listen(PORT, (req, res) => {
   console.log(`Server running on port ${PORT}`)
 });
