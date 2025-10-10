@@ -1,14 +1,7 @@
-const nodemailer = require("nodemailer");
 
-const transporter = nodemailer.createTransport({
-  host: "live.smtp.mailtrap.io",
-  port: 587,
-  secure: false, // Mailtrap uses TLS on port 587
-  auth: {
-    user: process.env.MAILTRAP_USER, // Mailtrap SMTP user
-    pass: process.env.MAILTRAP_PASS, // Mailtrap SMTP password
-  },
-});
+// Mailtrap Email Sending API integration for Render
+// Install axios: npm install axios
+const axios = require('axios');
 
 /**
  * Send a password reset email
@@ -17,18 +10,20 @@ const transporter = nodemailer.createTransport({
  * @param {string} userName - User's full name
  */
 const sendPasswordResetEmail = async (to, resetToken, userName) => {
-  // Add fallback for CLIENT_URL to ensure URL is always complete
-  const clientUrl = process.env.CLIENT_URL || "http://localhost:3000";
-  console.log("CLIENT_URL from env:", process.env.CLIENT_URL);
-  console.log("Using clientUrl:", clientUrl);
-  
+  const clientUrl = process.env.CLIENT_URL || 'http://localhost:3000';
   const resetUrl = `${clientUrl}/reset-password/${resetToken}`;
-  console.log("Generated reset URL:", resetUrl);
 
-  const mailOptions = {
-    from: `"Fin-Tracker" <no-reply@${process.env.CLIENT_URL.replace(/^https?:\/\//, '')}>`,
-    to,
-    subject: "Password Reset Request",
+  // Mailtrap API endpoint and token
+  const MAILTRAP_API_TOKEN = process.env.MAILTRAP_API_TOKEN;
+  const MAILTRAP_SENDER = process.env.CLIENT_URL.replace(/^https?:\/\//, '') || 'no-reply@fintracker.test';
+
+  const payload = {
+    from: {
+      email: MAILTRAP_SENDER,
+      name: 'Fin-Tracker'
+    },
+    to: [{ email: to }],
+    subject: 'Password Reset Request',
     html: `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e0e0e0; border-radius: 5px;">
         <h2 style="color: #333; text-align: center;">Password Reset Request</h2>
@@ -43,15 +38,24 @@ const sendPasswordResetEmail = async (to, resetToken, userName) => {
         <p>This link will expire in 1 hour for security reasons.</p>
         <p>Thank you,<br>The Fin-Tracker Team</p>
       </div>
-    `,
+    `
   };
 
   try {
-    await transporter.sendMail(mailOptions);
-    console.log("Password reset email sent to:", to);
+    const response = await axios.post(
+      'https://send.api.mailtrap.io/api/send',
+      payload,
+      {
+        headers: {
+          'Authorization': `Bearer ${MAILTRAP_API_TOKEN}`,
+          'Content-Type': 'application/json'
+        }
+      }
+    );
+    console.log('Password reset email sent to:', to);
     return true;
   } catch (error) {
-    console.error("Error sending password reset email:", error);
+    console.error('Error sending password reset email:', error.response?.data || error.message);
     throw error;
   }
 };
