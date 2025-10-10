@@ -15,8 +15,8 @@ const sendPasswordResetEmail = async (to, resetToken, userName) => {
 
   // Mailtrap API endpoint and token
   const MAILTRAP_API_TOKEN = process.env.MAILTRAP_API_TOKEN;
-  const MAILTRAP_SENDER = process.env.CLIENT_URL.replace(/^https?:\/\//, '') || 'no-reply@fintracker.test';
-
+  const MAILTRAP_SENDER = process.env.MAILTRAP_SENDER || 'no-reply@fin-tracker.com';
+  
   const payload = {
     from: {
       email: MAILTRAP_SENDER,
