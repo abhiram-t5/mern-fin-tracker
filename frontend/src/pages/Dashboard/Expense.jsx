@@ -4,7 +4,7 @@ import DashboardLayout from "../../components/Layouts/DashboardLayout";
 import { API_PATH } from "../../utils/apiPaths";
 import toast from "react-hot-toast";
 import axiosInstance from "../../utils/axiosInstance";
-import ExpenseOverView from "../../components/Expense/ExpenseOverView";
+import ExpenseOverView from "../../components/Expense/ExpenseOverview";
 import Modal from "../../components/Modal";
 import AddExpenseForm from "../../components/Expense/AddExpenseForm";
 import ExpenseList from "../../components/Expense/ExpenseList";
