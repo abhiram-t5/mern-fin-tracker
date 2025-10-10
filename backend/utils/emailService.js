@@ -1,12 +1,12 @@
 const nodemailer = require("nodemailer");
 
 const transporter = nodemailer.createTransport({
-  host: "smtp.gmail.com",
-  port: 465,
-  secure: true, // true for 465, false for other ports
+  host: "live.smtp.mailtrap.io",
+  port: 587,
+  secure: false, // Mailtrap uses TLS on port 587
   auth: {
-    user: process.env.EMAIL_USER,
-    pass: process.env.EMAIL_PASSWORD,
+    user: process.env.MAILTRAP_USER, // Mailtrap SMTP user
+    pass: process.env.MAILTRAP_PASS, // Mailtrap SMTP password
   },
 });
 
@@ -26,7 +26,7 @@ const sendPasswordResetEmail = async (to, resetToken, userName) => {
   console.log("Generated reset URL:", resetUrl);
 
   const mailOptions = {
-    from: `"Fin-Tracker" <${process.env.EMAIL_USER}>`,
+    from: `"Fin-Tracker" <no-reply@${process.env.CLIENT_URL.replace(/^https?:\/\//, '')}>`,
     to,
     subject: "Password Reset Request",
     html: `
