@@ -38,12 +38,12 @@ const PORT = process.env.PORT || 5000;
 __dirname = path.resolve();
 
 if (process.env.NODE_ENV === "production") {
-  // Serve the static files from the React app
-  app.use(express.static(path.join(__dirname, "../frontend/build")));
+  // Serve the static files from the Vite build
+  app.use(express.static(path.join(__dirname, "../frontend/dist")));
 
   // Handles any requests that don't match the API routes
   app.get("*", (req, res) => {
-    res.sendFile(path.join(__dirname, "../frontend/build", "index.html"));
+    res.sendFile(path.join(__dirname, "../frontend/dist", "index.html"));
   });
 }
 
