@@ -7,6 +7,10 @@ A comprehensive full-stack financial management application built with the MERN 
 ![Node.js](https://img.shields.io/badge/Node.js-Express-green)
 ![MongoDB](https://img.shields.io/badge/MongoDB-Database-green)
 
+## 🚀 Demo
+
+[Live Deployment](https://fin-tracker-owre.onrender.com)
+
 ## ✨ Features
 
 ### 🔐 Authentication & Security
@@ -14,13 +18,12 @@ A comprehensive full-stack financial management application built with the MERN 
 - **Password Reset** - Email-based password recovery system
 - **JWT Authentication** - Secure token-based authentication
 - **Password Hashing** - bcryptjs for secure password storage
-- **Profile Management** - Upload and manage profile pictures
 
 ### 📊 Financial Management
 - **Income Tracking** - Add, view, and manage income sources with custom icons
 - **Expense Tracking** - Categorize and track expenses with visual indicators
 - **Real-time Dashboard** - Comprehensive overview of financial health
-- **Balance Calculation** - Automatic calculation of total balance (Income - Expenses)
+
 
 ### 📈 Data Visualization
 - **Interactive Charts** - Multiple chart types using Recharts library
@@ -32,14 +35,11 @@ A comprehensive full-stack financial management application built with the MERN 
 
 ### 📁 Data Export
 - **Excel Export** - Download income and expense data as Excel files
-- **Data Backup** - Export functionality for data portability
 
 ### 🎨 User Experience
 - **Responsive Design** - Mobile-first design with Tailwind CSS
 - **Dark/Light Theme** - Theme context for user preference
 - **Modern UI** - Clean, intuitive interface with React Icons
-- **Toast Notifications** - User feedback with react-hot-toast
-- **Emoji Picker** - Custom icons for transactions
 
 ## 🛠️ Technology Stack
 
@@ -62,8 +62,8 @@ A comprehensive full-stack financial management application built with the MERN 
 - **bcryptjs 3.0.2** - Password hashing
 - **Multer 2.0.2** - File upload handling
 - **Nodemailer 7.0.5** - Email service
+- **Mailtrap API** - Email service for password reset and notifications
 - **XLSX 0.18.5** - Excel file generation
-- **CORS 2.8.5** - Cross-origin resource sharing
 
 ## 🚀 Getting Started
 
@@ -76,7 +76,7 @@ A comprehensive full-stack financial management application built with the MERN 
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/mern-fin-tracker.git
+   git clone https://github.com/abhiram-t5/mern-fin-tracker.git
    cd mern-fin-tracker
    ```
 
@@ -102,9 +102,8 @@ A comprehensive full-stack financial management application built with the MERN 
    CLIENT_URL=http://localhost:3000
    
    # Email Configuration (for password reset)
-   EMAIL_SERVICE=gmail
-   EMAIL_USER=your_email@gmail.com
-   EMAIL_PASSWORD=your_app_password
+   MAILTRAP_API_TOKEN=your_mailtrap_api_token
+   MAILTRAP_SENDER=your_verified_mailtrap_sender_email
    ```
 
 5. **Start the Application**
@@ -222,8 +221,6 @@ mern-fin-tracker/
 - Password hashing with bcryptjs (salt rounds: 10)
 - JWT tokens for session management
 - Password reset with secure token generation
-- CORS configuration for cross-origin requests
-- Input validation and sanitization
 
 ## 🚀 Deployment
 
@@ -243,9 +240,8 @@ MONGO_URI=mongodb+srv://username:password@cluster.mongodb.net/fin-tracker
 JWT_SECRET=your_production_jwt_secret
 PORT=5000
 CLIENT_URL=https://your-frontend-domain.com
-EMAIL_SERVICE=gmail
-EMAIL_USER=your_production_email@gmail.com
-EMAIL_PASSWORD=your_production_app_password
+MAILTRAP_API_TOKEN=your_mailtrap_api_token
+MAILTRAP_SENDER=your_verified_mailtrap_sender_email
 ```
 
 ## 🤝 Contributing
@@ -256,15 +252,12 @@ EMAIL_PASSWORD=your_production_app_password
 4. Push to the branch (`git push origin feature/AmazingFeature`)
 5. Open a Pull Request
 
-## 📝 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 ## 👨‍💻 Author
 
 **Your Name**
-- GitHub: [@yourusername](https://github.com/yourusername)
-- LinkedIn: [Your LinkedIn](https://linkedin.com/in/yourprofile)
+- GitHub: [@abhiram-t5](https://github.com/abhiram-t5)
+- LinkedIn: [Abhiram Toleti](https://www.linkedin.com/in/abhiram-toleti-1a1b08256/)
 
 ## 🙏 Acknowledgments
 
